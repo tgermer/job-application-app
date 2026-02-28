@@ -15,6 +15,8 @@ import { StatusTimeline } from "@/components/apply/StatusTimeline";
 import { StatusUpdate } from "@/components/apply/StatusUpdate";
 import { DeleteButton } from "@/components/apply/DeleteButton";
 import { ShareButton } from "@/components/apply/ShareButton";
+import { AttachmentManager } from "@/components/apply/AttachmentManager";
+import { PdfDownload } from "@/components/apply/PdfDownload";
 import {
   STATUS_LABELS,
   STATUS_COLORS,
@@ -203,31 +205,27 @@ export default async function ApplicationDetailPage({
           )}
 
           {/* Anhaenge */}
-          {application.attachments.length > 0 && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Paperclip className="h-4 w-4" />
-                  Anhaenge ({application.attachments.length})
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {application.attachments.map((a) => (
-                    <li
-                      key={a.id}
-                      className="flex items-center justify-between rounded border p-2 text-sm"
-                    >
-                      <span>{a.fileName}</span>
-                      <span className="text-muted-foreground">
-                        {(a.fileSize / 1024).toFixed(0)} KB
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          )}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Paperclip className="h-4 w-4" />
+                Anhaenge ({application.attachments.length})
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <AttachmentManager
+                slug={slug}
+                initialAttachments={application.attachments.map((a) => ({
+                  id: a.id,
+                  fileName: a.fileName,
+                  fileSize: a.fileSize,
+                  mimeType: a.mimeType,
+                  category: a.category,
+                  createdAt: a.createdAt.toISOString(),
+                }))}
+              />
+            </CardContent>
+          </Card>
         </div>
 
         {/* Rechte Spalte: Status */}
@@ -246,6 +244,18 @@ export default async function ApplicationDetailPage({
               <StatusUpdate
                 slug={slug}
                 currentStatus={application.currentStatus}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>PDF Download</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <PdfDownload
+                slug={slug}
+                hasCoverLetter={!!application.coverLetter}
               />
             </CardContent>
           </Card>

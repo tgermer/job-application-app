@@ -15,6 +15,12 @@ export async function GET() {
       applications: {
         include: { attachments: true },
       },
+      accounts: {
+        select: {
+          provider: true,
+          type: true,
+        },
+      },
     },
   });
 
@@ -22,15 +28,27 @@ export async function GET() {
     return NextResponse.json({ error: "User nicht gefunden" }, { status: 404 });
   }
 
-  // Alle Daten als JSON exportieren (DSGVO Art. 20 Datenportabilitaet)
+  // Vollstaendiger DSGVO Art. 20 Export
   const exportData = {
-    exportDate: new Date().toISOString(),
+    _meta: {
+      exportDate: new Date().toISOString(),
+      format: "Bewerbungs-App DSGVO Export",
+      version: "1.0",
+    },
     user: {
       id: user.id,
       name: user.name,
       email: user.email,
+      emailVerified: user.emailVerified,
+      image: user.image,
+      signature: user.signature,
       createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
     },
+    authProviders: user.accounts.map((a) => ({
+      provider: a.provider,
+      type: a.type,
+    })),
     cvVersions: user.cvVersions.map((cv) => ({
       lang: cv.lang,
       data: cv.data,
@@ -38,30 +56,47 @@ export async function GET() {
       updatedAt: cv.updatedAt,
     })),
     applications: user.applications.map((app) => ({
+      slug: app.slug,
       company: app.company,
       position: app.position,
       lang: app.lang,
       date: app.date,
       initiative: app.initiative,
-      currentStatus: app.currentStatus,
-      statusHistory: app.statusHistory,
-      coverLetter: app.coverLetter,
-      cvSnapshot: app.cvSnapshot,
-      notes: app.notes,
+      salutation: app.salutation,
       jobUrl: app.jobUrl,
       contact: app.contact,
       contactEmail: app.contactEmail,
+      companyAddress: app.companyAddress,
       salary: app.salary,
       source: app.source,
       location: app.location,
+      notes: app.notes,
+      coverLetter: app.coverLetter,
+      currentStatus: app.currentStatus,
+      statusHistory: app.statusHistory,
+      cvSnapshot: app.cvSnapshot,
+      isPublic: app.isPublic,
+      deletedAt: app.deletedAt,
       createdAt: app.createdAt,
+      updatedAt: app.updatedAt,
       attachments: app.attachments.map((a) => ({
         fileName: a.fileName,
         mimeType: a.mimeType,
         fileSize: a.fileSize,
         category: a.category,
+        createdAt: a.createdAt,
       })),
     })),
+    statistics: {
+      totalApplications: user.applications.length,
+      activeApplications: user.applications.filter((a) => !a.deletedAt).length,
+      deletedApplications: user.applications.filter((a) => a.deletedAt).length,
+      cvVersionCount: user.cvVersions.length,
+      totalAttachments: user.applications.reduce(
+        (sum, app) => sum + app.attachments.length,
+        0
+      ),
+    },
   };
 
   return new NextResponse(JSON.stringify(exportData, null, 2), {
