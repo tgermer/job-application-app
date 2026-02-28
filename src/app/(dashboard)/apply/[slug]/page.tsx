@@ -14,6 +14,7 @@ import { Separator } from "@/components/ui/separator";
 import { StatusTimeline } from "@/components/apply/StatusTimeline";
 import { StatusUpdate } from "@/components/apply/StatusUpdate";
 import { DeleteButton } from "@/components/apply/DeleteButton";
+import { ShareButton } from "@/components/apply/ShareButton";
 import {
   STATUS_LABELS,
   STATUS_COLORS,
@@ -29,6 +30,7 @@ import {
   Mail,
   Banknote,
   Paperclip,
+  Eye,
 } from "lucide-react";
 
 export default async function ApplicationDetailPage({
@@ -87,6 +89,12 @@ export default async function ApplicationDetailPage({
           )}
         </div>
         <div className="flex gap-2">
+          <Link href={`/apply/${slug}/preview`}>
+            <Button variant="outline" size="sm">
+              <Eye className="mr-1 h-4 w-4" />
+              Vorschau
+            </Button>
+          </Link>
           <Link href={`/apply/${slug}/edit`}>
             <Button variant="outline" size="sm">
               <Pencil className="mr-1 h-4 w-4" />
@@ -238,6 +246,19 @@ export default async function ApplicationDetailPage({
               <StatusUpdate
                 slug={slug}
                 currentStatus={application.currentStatus}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Teilen</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ShareButton
+                slug={slug}
+                isPublic={application.isPublic}
+                publicSlug={application.publicSlug}
               />
             </CardContent>
           </Card>

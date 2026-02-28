@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CoverLetterEditor } from "@/components/apply/CoverLetterEditor";
 import { ArrowLeft, Save } from "lucide-react";
 import Link from "next/link";
 
@@ -28,6 +29,7 @@ interface ApplicationData {
   location: string | null;
   notes: string | null;
   salutation: string | null;
+  coverLetter: string | null;
 }
 
 export default function EditApplicationPage() {
@@ -35,6 +37,7 @@ export default function EditApplicationPage() {
   const params = useParams();
   const slug = params.slug as string;
   const [data, setData] = useState<ApplicationData | null>(null);
+  const [coverLetter, setCoverLetter] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -57,7 +60,9 @@ export default function EditApplicationPage() {
           location: d.location,
           notes: d.notes,
           salutation: d.salutation,
+          coverLetter: d.coverLetter,
         });
+        setCoverLetter(d.coverLetter || "");
       })
       .finally(() => setLoading(false));
   }, [slug]);
@@ -81,6 +86,7 @@ export default function EditApplicationPage() {
       source: formData.get("source") || undefined,
       location: formData.get("location") || undefined,
       notes: formData.get("notes") || undefined,
+      coverLetter: coverLetter || undefined,
     };
 
     const res = await fetch(`/api/applications/${slug}`, {
@@ -104,7 +110,7 @@ export default function EditApplicationPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex items-center gap-2">
         <Link href={`/apply/${slug}`}>
           <Button variant="ghost" size="icon">
@@ -114,12 +120,12 @@ export default function EditApplicationPage() {
         <h1 className="text-2xl font-bold">Bewerbung bearbeiten</h1>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{data.company}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Details</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
             {error && (
               <div className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
                 {error}
@@ -199,21 +205,33 @@ export default function EditApplicationPage() {
               />
               <Label htmlFor="initiative">Initiativbewerbung</Label>
             </div>
+          </CardContent>
+        </Card>
 
-            <div className="flex gap-2">
-              <Button type="submit" disabled={saving}>
-                <Save className="mr-2 h-4 w-4" />
-                {saving ? "Speichert..." : "Speichern"}
-              </Button>
-              <Link href={`/apply/${slug}`}>
-                <Button type="button" variant="outline">
-                  Abbrechen
-                </Button>
-              </Link>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Anschreiben</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CoverLetterEditor
+              content={coverLetter}
+              onChange={setCoverLetter}
+            />
+          </CardContent>
+        </Card>
+
+        <div className="flex gap-2">
+          <Button type="submit" disabled={saving}>
+            <Save className="mr-2 h-4 w-4" />
+            {saving ? "Speichert..." : "Speichern"}
+          </Button>
+          <Link href={`/apply/${slug}`}>
+            <Button type="button" variant="outline">
+              Abbrechen
+            </Button>
+          </Link>
+        </div>
+      </form>
     </div>
   );
 }

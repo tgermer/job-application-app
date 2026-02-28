@@ -1,0 +1,170 @@
+/* DIN 5008 Print Styles */
+@page {
+  size: A4;
+  margin: 20mm 25mm 20mm 25mm; /* DIN 5008 Form A */
+}
+
+@media print {
+  body {
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+  }
+
+  /* Navigation und UI ausblenden */
+  .no-print,
+  nav,
+  aside,
+  header,
+  footer,
+  button,
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* Seitenumbrueche */
+  .page-break {
+    page-break-before: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+
+  /* Links ohne Unterstreichung im Druck */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* DIN 5008 Briefformat */
+.din5008-letter {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 25mm;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #000;
+  background: #fff;
+}
+
+.din5008-letter .sender-info {
+  font-size: 8pt;
+  border-bottom: 1px solid #000;
+  padding-bottom: 2mm;
+  margin-bottom: 5mm;
+}
+
+.din5008-letter .recipient {
+  min-height: 40mm; /* DIN 5008: Anschriftfeld */
+  margin-bottom: 8mm;
+}
+
+.din5008-letter .date-line {
+  text-align: right;
+  margin-bottom: 8mm;
+}
+
+.din5008-letter .subject {
+  font-weight: bold;
+  margin-bottom: 8mm;
+}
+
+.din5008-letter .salutation {
+  margin-bottom: 4mm;
+}
+
+.din5008-letter .body {
+  margin-bottom: 8mm;
+}
+
+.din5008-letter .closing {
+  margin-bottom: 20mm;
+}
+
+.din5008-letter .signature-line {
+  margin-top: 15mm;
+}
+
+/* CV Print Layout */
+.cv-print {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 15mm 20mm;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  color: #000;
+  background: #fff;
+}
+
+.cv-print h1 {
+  font-size: 22pt;
+  font-weight: 700;
+  margin-bottom: 2mm;
+}
+
+.cv-print h2 {
+  font-size: 13pt;
+  font-weight: 600;
+  border-bottom: 1.5pt solid #000;
+  padding-bottom: 1mm;
+  margin-top: 6mm;
+  margin-bottom: 3mm;
+}
+
+.cv-print .contact-row {
+  font-size: 9pt;
+  color: #333;
+  display: flex;
+  gap: 4mm;
+  flex-wrap: wrap;
+  margin-bottom: 4mm;
+}
+
+.cv-print .entry {
+  margin-bottom: 3mm;
+  page-break-inside: avoid;
+}
+
+.cv-print .entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cv-print .entry-title {
+  font-weight: 600;
+}
+
+.cv-print .entry-subtitle {
+  color: #555;
+  font-size: 9pt;
+}
+
+.cv-print .entry-date {
+  font-size: 9pt;
+  color: #555;
+  white-space: nowrap;
+}
+
+.cv-print .skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.cv-print .skill-badge {
+  background: #f0f0f0;
+  padding: 1mm 3mm;
+  border-radius: 2mm;
+  font-size: 9pt;
+}
