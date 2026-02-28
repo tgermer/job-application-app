@@ -10,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PlusCircle, FileText } from "lucide-react";
+import { JsonResumeImport } from "@/components/cv/JsonResumeImport";
 import type { JsonResume } from "@/schemas/cv";
 
 const LANG_LABELS: Record<string, string> = {
@@ -49,6 +50,11 @@ export default async function CvOverviewPage() {
           </Button>
         </Link>
       </div>
+
+      {/* JSON Resume Import/Export */}
+      <JsonResumeImport
+        languages={cvVersions.map((cv) => ({ lang: cv.lang, id: cv.id }))}
+      />
 
       {cvVersions.length === 0 ? (
         <Card>

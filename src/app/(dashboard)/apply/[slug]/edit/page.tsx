@@ -86,6 +86,7 @@ export default function EditApplicationPage() {
       source: formData.get("source") || undefined,
       location: formData.get("location") || undefined,
       notes: formData.get("notes") || undefined,
+      salutation: formData.get("salutation") || undefined,
       coverLetter: coverLetter || undefined,
     };
 
@@ -212,7 +213,16 @@ export default function EditApplicationPage() {
           <CardHeader>
             <CardTitle>Anschreiben</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="salutation">Anrede</Label>
+              <Input
+                id="salutation"
+                name="salutation"
+                defaultValue={data.salutation || ""}
+                placeholder="z.B. Sehr geehrte Frau Mueller,"
+              />
+            </div>
             <CoverLetterEditor
               content={coverLetter}
               onChange={setCoverLetter}

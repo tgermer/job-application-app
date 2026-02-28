@@ -225,9 +225,17 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground">
-        <div className="mx-auto max-w-6xl px-6">
-          Bewerbungs-App – Self-hosted, Open Source, DSGVO-konform
+      <footer className="border-t py-6 text-sm text-muted-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-6 sm:flex-row sm:justify-between">
+          <span>Bewerbungs-App – Self-hosted, Open Source, DSGVO-konform</span>
+          <div className="flex gap-4">
+            <Link href="/datenschutz" className="hover:underline">
+              Datenschutz
+            </Link>
+            <Link href="/impressum" className="hover:underline">
+              Impressum
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

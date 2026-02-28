@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { MobileNav } from "./Sidebar";
 
 export async function Header() {
   const session = await auth();
@@ -16,7 +17,8 @@ export async function Header() {
 
   return (
     <header className="flex h-14 items-center justify-between border-b px-6">
-      <div />
+      <MobileNav />
+      <div className="hidden md:block" />
       <div className="flex items-center gap-3">
         <span className="text-sm text-muted-foreground">{user?.name}</span>
         <Avatar className="h-8 w-8">
