@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button";
 import { CvPrintView } from "@/components/cv/CvPrintView";
 import { CoverPage } from "@/components/cv/CoverPage";
 import { CoverLetterPrint } from "@/components/apply/CoverLetterPrint";
+import { PrintButton } from "@/components/apply/PrintButton";
 import { PrintLayout } from "@/components/layout/PrintLayout";
-import { ArrowLeft, Printer } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { JsonResume } from "@/schemas/cv";
 import "@/styles/print.css";
 
@@ -40,10 +41,7 @@ export default async function ApplicationPreviewPage({
             Zurueck
           </Button>
         </Link>
-        <Button size="sm" onClick={() => {}}>
-          <Printer className="mr-1 h-4 w-4" />
-          Drucken (Ctrl+P)
-        </Button>
+        <PrintButton />
         <span className="text-sm text-muted-foreground">
           Druckvorschau – {application.company}
         </span>
