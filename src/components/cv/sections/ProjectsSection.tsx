@@ -1,6 +1,6 @@
 "use client";
 
-import { useFieldArray, useFormContext } from "react-hook-form";
+import { useFieldArray, useFormContext, Controller } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,7 @@ export function ProjectsSection() {
               description: "",
               highlights: [],
               keywords: [],
+              url: "",
               roles: [],
             })
           }
@@ -80,6 +81,42 @@ export function ProjectsSection() {
                 <Label>Bis</Label>
                 <Input {...register(`projects.${index}.endDate`)} type="date" />
               </div>
+            </div>
+            <div className="space-y-2">
+              <Label>Highlights (eins pro Zeile)</Label>
+              <Controller
+                control={control}
+                name={`projects.${index}.highlights`}
+                render={({ field }) => (
+                  <textarea
+                    value={(field.value || []).join("\n")}
+                    onChange={(e) => {
+                      const lines = e.target.value.split("\n");
+                      field.onChange(lines);
+                    }}
+                    rows={3}
+                    placeholder={"Web-App mit React\nCI/CD Pipeline aufgesetzt"}
+                    className="flex w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  />
+                )}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Keywords (kommagetrennt)</Label>
+              <Controller
+                control={control}
+                name={`projects.${index}.keywords`}
+                render={({ field }) => (
+                  <Input
+                    value={(field.value || []).join(", ")}
+                    onChange={(e) => {
+                      const keywords = e.target.value.split(",").map((k) => k.trim());
+                      field.onChange(keywords);
+                    }}
+                    placeholder="React, TypeScript, Node.js"
+                  />
+                )}
+              />
             </div>
           </div>
         ))}

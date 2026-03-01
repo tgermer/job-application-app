@@ -23,7 +23,7 @@ export function CertificatesSection() {
           type="button"
           variant="outline"
           size="sm"
-          onClick={() => append({ name: "" })}
+          onClick={() => append({ name: "", url: "" })}
         >
           <Plus className="mr-1 h-3 w-3" /> Zertifikat
         </Button>
@@ -51,13 +51,40 @@ export function CertificatesSection() {
                 <Input {...register(`certificates.${index}.issuer`)} />
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-2">
-                <Label>Datum</Label>
-                <Input {...register(`certificates.${index}.date`)} type="date" />
+                <Label>Abschluss / Grad</Label>
+                <Input
+                  {...register(`certificates.${index}.degree`)}
+                  placeholder="z.B. Nanodegree"
+                />
               </div>
               <div className="space-y-2">
-                <Label>URL</Label>
+                <Label>Ort</Label>
+                <Input
+                  {...register(`certificates.${index}.location`)}
+                  placeholder="z.B. Online"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Aussteller-URL</Label>
+                <Input
+                  {...register(`certificates.${index}.issuerUrl`)}
+                  placeholder="https://..."
+                />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="space-y-2">
+                <Label>Von</Label>
+                <Input {...register(`certificates.${index}.startDate`)} type="date" />
+              </div>
+              <div className="space-y-2">
+                <Label>Bis</Label>
+                <Input {...register(`certificates.${index}.endDate`)} type="date" />
+              </div>
+              <div className="space-y-2">
+                <Label>Zertifikats-URL</Label>
                 <Input {...register(`certificates.${index}.url`)} placeholder="https://..." />
               </div>
             </div>

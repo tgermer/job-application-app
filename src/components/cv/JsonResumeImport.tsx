@@ -34,20 +34,46 @@ export function JsonResumeImport({ languages }: JsonResumeImportProps) {
       const match = file.name.match(/[-_]([a-z]{2})\./i);
       if (match) lang = match[1].toLowerCase();
 
-      // Wenn jsonData ein Export-Format ist (mit _meta), extrahieren
-      let cvData = jsonData;
+      // Format erkennen
+      let format = "jsonresume";
+
       if (jsonData._meta && jsonData.cvVersions) {
         // DSGVO-Export-Format: erste CV-Version nehmen
         if (jsonData.cvVersions.length > 0) {
-          cvData = jsonData.cvVersions[0].data;
-          lang = jsonData.cvVersions[0].lang;
+          const res = await fetch("/api/cv/import", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              lang: jsonData.cvVersions[0].lang,
+              data: jsonData.cvVersions[0].data,
+              format: "jsonresume",
+            }),
+          });
+          if (res.ok) {
+            setSuccess(`CV (${jsonData.cvVersions[0].lang.toUpperCase()}) erfolgreich importiert!`);
+            router.refresh();
+            setTimeout(() => setSuccess(""), 3000);
+          } else {
+            const err = await res.json();
+            setError(err.error || "Import fehlgeschlagen");
+          }
+          return;
         }
       }
 
-      const res = await fetch(`/api/cv/${lang}`, {
-        method: "PUT",
+      // tger.me-Format erkennen: hat typeOfEmployment in work oder position als Array
+      if (
+        jsonData.work?.[0]?.typeOfEmployment !== undefined ||
+        Array.isArray(jsonData.work?.[0]?.position)
+      ) {
+        format = "tger";
+      }
+
+      // Import via API (konvertiert bei Bedarf)
+      const res = await fetch("/api/cv/import", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(cvData),
+        body: JSON.stringify({ lang, data: jsonData, format }),
       });
 
       if (res.ok) {
@@ -92,7 +118,7 @@ export function JsonResumeImport({ languages }: JsonResumeImportProps) {
           disabled={importing}
         >
           <Upload className="mr-1 h-4 w-4" />
-          {importing ? "Importiert..." : "JSON Resume importieren"}
+          {importing ? "Importiert..." : "CV importieren (JSON)"}
         </Button>
 
         {languages.map((cv) => (

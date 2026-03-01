@@ -13,6 +13,8 @@ import { SkillsSection } from "./sections/SkillsSection";
 import { LanguagesSection } from "./sections/LanguagesSection";
 import { CertificatesSection } from "./sections/CertificatesSection";
 import { ProjectsSection } from "./sections/ProjectsSection";
+import { InterestsSection } from "./sections/InterestsSection";
+import { ReferencesSection } from "./sections/ReferencesSection";
 import { Save } from "lucide-react";
 
 interface CvEditorProps {
@@ -94,7 +96,9 @@ export function CvEditor({ lang, initialData }: CvEditorProps) {
         <CertificatesSection />
         <SkillsSection />
         <LanguagesSection />
+        <InterestsSection />
         <ProjectsSection />
+        <ReferencesSection />
       </form>
     </FormProvider>
   );

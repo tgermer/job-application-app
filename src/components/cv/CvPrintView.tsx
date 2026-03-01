@@ -68,15 +68,23 @@ export function CvPrintView({ data }: CvPrintViewProps) {
             <div key={i} className="entry">
               <div className="entry-header">
                 <div>
-                  <span className="entry-title">{w.position}</span>
-                  <span className="entry-subtitle"> – {w.name}</span>
+                  <span className="entry-title">{w.position || w.name}</span>
+                  {w.position && (
+                    <span className="entry-subtitle"> – {w.name}</span>
+                  )}
+                  {w.typeOfEmployment && (
+                    <span style={{ fontSize: "8pt", color: "#777", marginLeft: "2mm" }}>
+                      ({w.typeOfEmployment})
+                    </span>
+                  )}
                 </div>
                 <span className="entry-date">
+                  {w.location && `${w.location} | `}
                   {formatDate(w.startDate)} – {w.endDate ? formatDate(w.endDate) : "heute"}
                 </span>
               </div>
               {w.summary && <p style={{ fontSize: "9pt" }}>{w.summary}</p>}
-              {w.highlights && w.highlights.length > 0 && (
+              {w.highlights && w.highlights.filter(Boolean).length > 0 && (
                 <ul style={{ fontSize: "9pt", paddingLeft: "5mm", margin: "1mm 0" }}>
                   {w.highlights.filter(Boolean).map((h, j) => (
                     <li key={j}>{h}</li>
@@ -99,13 +107,27 @@ export function CvPrintView({ data }: CvPrintViewProps) {
                   <span className="entry-title">
                     {e.studyType && `${e.studyType} – `}{e.area}
                   </span>
-                  <span className="entry-subtitle"> – {e.institution}</span>
+                  <span className="entry-subtitle">
+                    {" "}– {e.institution}
+                    {e.location && `, ${e.location}`}
+                  </span>
                 </div>
                 <span className="entry-date">
                   {formatDate(e.startDate)} – {e.endDate ? formatDate(e.endDate) : "heute"}
                 </span>
               </div>
+              {e.majorFieldOfStudy && (
+                <p style={{ fontSize: "9pt", color: "#555" }}>
+                  Schwerpunkt: {e.majorFieldOfStudy}
+                </p>
+              )}
               {e.score && <p style={{ fontSize: "9pt" }}>Note: {e.score}</p>}
+              {e.thesis?.title && (
+                <p style={{ fontSize: "9pt" }}>
+                  Thesis: {e.thesis.title}
+                  {e.thesis.grade && ` (Note: ${e.thesis.grade})`}
+                </p>
+              )}
             </div>
           ))}
         </>
@@ -119,12 +141,22 @@ export function CvPrintView({ data }: CvPrintViewProps) {
             <div key={i} className="entry">
               <div className="entry-header">
                 <div>
-                  <span className="entry-title">{c.name}</span>
+                  <span className="entry-title">
+                    {c.name}
+                    {c.degree && <span style={{ fontWeight: "normal" }}> ({c.degree})</span>}
+                  </span>
                   {c.issuer && (
                     <span className="entry-subtitle"> – {c.issuer}</span>
                   )}
+                  {c.location && (
+                    <span style={{ fontSize: "8pt", color: "#777" }}> | {c.location}</span>
+                  )}
                 </div>
-                {c.date && <span className="entry-date">{formatDate(c.date)}</span>}
+                <span className="entry-date">
+                  {c.startDate && c.endDate && c.startDate !== c.endDate
+                    ? `${formatDate(c.startDate)} – ${formatDate(c.endDate)}`
+                    : formatDate(c.date || c.endDate || c.startDate || "")}
+                </span>
               </div>
             </div>
           ))}
@@ -135,11 +167,15 @@ export function CvPrintView({ data }: CvPrintViewProps) {
       {data.skills && data.skills.length > 0 && (
         <>
           <h2>Skills</h2>
-          <div className="skills-grid">
+          <div style={{ fontSize: "9pt" }}>
             {data.skills.map((s, i) => (
-              <span key={i} className="skill-badge">
-                {s.name}{s.level && ` (${s.level})`}
-              </span>
+              <div key={i} style={{ marginBottom: "1.5mm" }}>
+                <strong>{s.name}</strong>
+                {s.level && ` (${s.level})`}
+                {s.keywords && s.keywords.filter(Boolean).length > 0 && (
+                  <span>: {s.keywords.filter(Boolean).join(", ")}</span>
+                )}
+              </div>
             ))}
           </div>
         </>
@@ -159,15 +195,80 @@ export function CvPrintView({ data }: CvPrintViewProps) {
         </>
       )}
 
+      {/* Interessen */}
+      {data.interests && data.interests.length > 0 && (
+        <>
+          <h2>Interessen</h2>
+          <div style={{ fontSize: "9pt" }}>
+            {data.interests.map((interest, i) => (
+              <div key={i} style={{ marginBottom: "1mm" }}>
+                <strong>{interest.name}</strong>
+                {interest.keywords && interest.keywords.filter(Boolean).length > 0 && (
+                  <span>: {interest.keywords.filter(Boolean).join(", ")}</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
       {/* Projekte */}
       {data.projects && data.projects.length > 0 && (
         <>
           <h2>Projekte</h2>
           {data.projects.map((p, i) => (
             <div key={i} className="entry">
-              <span className="entry-title">{p.name}</span>
+              <div className="entry-header">
+                <div>
+                  <span className="entry-title">{p.name}</span>
+                  {p.url && (
+                    <span style={{ fontSize: "8pt", color: "#777", marginLeft: "2mm" }}>
+                      {p.url}
+                    </span>
+                  )}
+                </div>
+                {(p.startDate || p.endDate) && (
+                  <span className="entry-date">
+                    {p.startDate && formatDate(p.startDate)}
+                    {p.startDate && p.endDate && " – "}
+                    {p.endDate && formatDate(p.endDate)}
+                  </span>
+                )}
+              </div>
               {p.description && (
                 <p style={{ fontSize: "9pt" }}>{p.description}</p>
+              )}
+              {p.highlights && p.highlights.filter(Boolean).length > 0 && (
+                <ul style={{ fontSize: "9pt", paddingLeft: "5mm", margin: "1mm 0" }}>
+                  {p.highlights.filter(Boolean).map((h, j) => (
+                    <li key={j}>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </>
+      )}
+
+      {/* Referenzen */}
+      {data.references && data.references.length > 0 && (
+        <>
+          <h2>Referenzen</h2>
+          {data.references.map((r, i) => (
+            <div key={i} className="entry">
+              <span className="entry-title">{r.name}</span>
+              <span className="entry-subtitle">
+                {r.position && ` – ${r.position}`}
+                {r.company && `, ${r.company}`}
+                {r.department && ` (${r.department})`}
+              </span>
+              {r.email && (
+                <p style={{ fontSize: "8pt", color: "#777" }}>{r.email}</p>
+              )}
+              {r.reference && (
+                <p style={{ fontSize: "9pt", fontStyle: "italic", margin: "1mm 0" }}>
+                  &bdquo;{r.reference}&ldquo;
+                </p>
               )}
             </div>
           ))}

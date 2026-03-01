@@ -1,0 +1,1 @@
+# Lege hier deine tger.me CV-Daten als JSON ab:\n# cv_de.json und cv_en.json\n#\n# Format: { basics: {...}, work: [...], education: [...], ... }\n# Gleiche Struktur wie in deinem tger.me-Projekt (cv_de.ts / cv_en.ts),\n# aber als reines JSON (ohne TypeScript-Typen und imports).

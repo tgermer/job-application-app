@@ -31,16 +31,24 @@ export async function POST(request: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
+    // Erster registrierter User wird automatisch Admin
+    const userCount = await prisma.user.count();
+    const role = userCount === 0 ? "admin" : "user";
+
     const user = await prisma.user.create({
       data: {
         name,
         email,
         password: hashedPassword,
+        role,
       },
     });
 
     return NextResponse.json(
-      { user: { id: user.id, name: user.name, email: user.email } },
+      {
+        user: { id: user.id, name: user.name, email: user.email, role: user.role },
+        isFirstUser: role === "admin",
+      },
       { status: 201 }
     );
   } catch (error) {

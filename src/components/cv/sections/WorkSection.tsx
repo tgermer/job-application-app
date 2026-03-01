@@ -27,6 +27,7 @@ export function WorkSection() {
             append({
               name: "",
               position: "",
+              url: "",
               startDate: "",
               highlights: [],
             })
@@ -66,8 +67,24 @@ function WorkEntry({ index, onRemove }: { index: number; onRemove: () => void })
           <Input {...register(`work.${index}.name`)} />
         </div>
         <div className="space-y-2">
-          <Label>Position *</Label>
+          <Label>Position</Label>
           <Input {...register(`work.${index}.position`)} />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label>Beschaeftigungsart</Label>
+          <Input
+            {...register(`work.${index}.typeOfEmployment`)}
+            placeholder="z.B. Angestellt, Freiberuflich"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Arbeitsort</Label>
+          <Input
+            {...register(`work.${index}.location`)}
+            placeholder="z.B. Muenchen"
+          />
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">

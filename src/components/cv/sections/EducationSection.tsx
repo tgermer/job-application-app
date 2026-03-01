@@ -26,6 +26,7 @@ export function EducationSection() {
           onClick={() =>
             append({
               institution: "",
+              url: "",
               area: "",
               startDate: "",
               courses: [],
@@ -42,52 +43,103 @@ export function EducationSection() {
           </p>
         )}
         {fields.map((field, index) => (
-          <div key={field.id} className="space-y-3 rounded-lg border p-4">
-            <div className="flex justify-end">
-              <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)}>
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Institution *</Label>
-                <Input {...useFormContext<JsonResume>().register(`education.${index}.institution`)} />
-              </div>
-              <div className="space-y-2">
-                <Label>Fachbereich</Label>
-                <Input {...useFormContext<JsonResume>().register(`education.${index}.area`)} />
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="space-y-2">
-                <Label>Abschluss</Label>
-                <Input
-                  {...useFormContext<JsonResume>().register(`education.${index}.studyType`)}
-                  placeholder="z.B. Bachelor, Master"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Von</Label>
-                <Input {...useFormContext<JsonResume>().register(`education.${index}.startDate`)} type="date" />
-              </div>
-              <div className="space-y-2">
-                <Label>Bis</Label>
-                <Input {...useFormContext<JsonResume>().register(`education.${index}.endDate`)} type="date" />
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Note</Label>
-                <Input {...useFormContext<JsonResume>().register(`education.${index}.score`)} placeholder="z.B. 1.5" />
-              </div>
-              <div className="space-y-2">
-                <Label>URL</Label>
-                <Input {...useFormContext<JsonResume>().register(`education.${index}.url`)} placeholder="https://..." />
-              </div>
-            </div>
-          </div>
+          <EducationEntry key={field.id} index={index} onRemove={() => remove(index)} />
         ))}
       </CardContent>
     </Card>
+  );
+}
+
+function EducationEntry({ index, onRemove }: { index: number; onRemove: () => void }) {
+  const { register } = useFormContext<JsonResume>();
+
+  return (
+    <div className="space-y-3 rounded-lg border p-4">
+      <div className="flex justify-end">
+        <Button type="button" variant="ghost" size="icon" onClick={onRemove}>
+          <Trash2 className="h-4 w-4" />
+        </Button>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label>Institution *</Label>
+          <Input {...register(`education.${index}.institution`)} />
+        </div>
+        <div className="space-y-2">
+          <Label>Fachbereich</Label>
+          <Input {...register(`education.${index}.area`)} />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="space-y-2">
+          <Label>Abschluss</Label>
+          <Input
+            {...register(`education.${index}.studyType`)}
+            placeholder="z.B. Bachelor, Master"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Schwerpunkt</Label>
+          <Input
+            {...register(`education.${index}.majorFieldOfStudy`)}
+            placeholder="z.B. Projektmanagement"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Standort</Label>
+          <Input
+            {...register(`education.${index}.location`)}
+            placeholder="z.B. Muenchen"
+          />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="space-y-2">
+          <Label>Von</Label>
+          <Input {...register(`education.${index}.startDate`)} type="date" />
+        </div>
+        <div className="space-y-2">
+          <Label>Bis</Label>
+          <Input {...register(`education.${index}.endDate`)} type="date" />
+        </div>
+        <div className="space-y-2">
+          <Label>Note</Label>
+          <Input {...register(`education.${index}.score`)} placeholder="z.B. 1.5" />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label>URL</Label>
+          <Input {...register(`education.${index}.url`)} placeholder="https://..." />
+        </div>
+      </div>
+
+      {/* Thesis */}
+      <div className="rounded-md border border-dashed p-3 space-y-3">
+        <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Abschlussarbeit (optional)
+        </Label>
+        <div className="space-y-2">
+          <Label>Titel</Label>
+          <Input {...register(`education.${index}.thesis.title`)} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Label>Note</Label>
+            <Input
+              {...register(`education.${index}.thesis.grade`)}
+              placeholder="z.B. 1.7"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label>Volltext-URL</Label>
+            <Input
+              {...register(`education.${index}.thesis.fullTextUrl`)}
+              placeholder="https://..."
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
