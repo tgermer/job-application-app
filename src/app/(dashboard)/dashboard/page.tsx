@@ -12,8 +12,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ApplicationFilter } from "@/components/dashboard/ApplicationFilter";
-import { PlusCircle, TrendingUp, Clock, CheckCircle, XCircle } from "lucide-react";
+import { PlusCircle, TrendingUp, Clock, CheckCircle, XCircle, Inbox } from "lucide-react";
 import { StatusBadge } from "@/components/apply/StatusBadge";
+
+const STAT_ACCENTS = [
+  "border-l-4 border-l-primary",
+  "border-l-4 border-l-sky-500",
+  "border-l-4 border-l-blue-500",
+  "border-l-4 border-l-emerald-500",
+  "border-l-4 border-l-rose-500",
+] as const;
 
 export default async function DashboardPage({
   searchParams,
@@ -96,7 +104,7 @@ export default async function DashboardPage({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-muted-foreground">
             {allApplications.length} Bewerbung
             {allApplications.length !== 1 && "en"} insgesamt
@@ -113,7 +121,7 @@ export default async function DashboardPage({
       {/* Statistik-Karten */}
       {allApplications.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <Card>
+          <Card className={STAT_ACCENTS[0]}>
             <CardHeader className="pb-2">
               <CardDescription>Gesamt</CardDescription>
               <CardTitle className="text-3xl">
@@ -121,7 +129,7 @@ export default async function DashboardPage({
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card>
+          <Card className={STAT_ACCENTS[1]}>
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-1">
                 <Clock className="h-3 w-3" /> Offen
@@ -129,32 +137,32 @@ export default async function DashboardPage({
               <CardTitle className="text-3xl">{openCount}</CardTitle>
             </CardHeader>
           </Card>
-          <Card>
+          <Card className={STAT_ACCENTS[2]}>
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-1">
                 <TrendingUp className="h-3 w-3" /> Im Prozess
               </CardDescription>
-              <CardTitle className="text-3xl text-blue-600">
+              <CardTitle className="text-3xl text-blue-600 dark:text-blue-400">
                 {interviewCount}
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card>
+          <Card className={STAT_ACCENTS[3]}>
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-1">
                 <CheckCircle className="h-3 w-3" /> Zusagen
               </CardDescription>
-              <CardTitle className="text-3xl text-green-600">
+              <CardTitle className="text-3xl text-emerald-600 dark:text-emerald-400">
                 {stats["zusage"] || 0}
               </CardTitle>
             </CardHeader>
           </Card>
-          <Card>
+          <Card className={STAT_ACCENTS[4]}>
             <CardHeader className="pb-2">
               <CardDescription className="flex items-center gap-1">
                 <XCircle className="h-3 w-3" /> Absagen
               </CardDescription>
-              <CardTitle className="text-3xl text-red-600">
+              <CardTitle className="text-3xl text-rose-600 dark:text-rose-400">
                 {stats["absage"] || 0}
               </CardTitle>
             </CardHeader>
@@ -169,11 +177,11 @@ export default async function DashboardPage({
             <div className="flex-1">
               <div className="mb-1 flex justify-between text-sm">
                 <span className="text-muted-foreground">Erfolgsquote</span>
-                <span className="font-medium">{successRate}%</span>
+                <span className="font-semibold">{successRate}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted">
+              <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full rounded-full bg-green-600 transition-all"
+                  className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
                   style={{ width: `${successRate}%` }}
                 />
               </div>
@@ -191,9 +199,13 @@ export default async function DashboardPage({
       {/* Bewerbungsliste */}
       {allApplications.length === 0 ? (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12">
-            <p className="mb-4 text-muted-foreground">
-              Noch keine Bewerbungen vorhanden
+          <CardContent className="flex flex-col items-center justify-center py-16">
+            <div className="mb-4 rounded-2xl bg-muted p-4">
+              <Inbox className="h-10 w-10 text-muted-foreground/50" />
+            </div>
+            <p className="mb-1 font-medium">Noch keine Bewerbungen</p>
+            <p className="mb-6 text-sm text-muted-foreground">
+              Erstelle deine erste Bewerbung, um loszulegen.
             </p>
             <Link href="/apply/new">
               <Button>
@@ -215,7 +227,7 @@ export default async function DashboardPage({
         <div className="space-y-2">
           {applications.map((app) => (
             <Link key={app.id} href={`/apply/${app.slug}`}>
-              <Card className="transition-colors hover:bg-accent/50">
+              <Card className="group transition-all duration-200 hover:bg-accent/30 hover:shadow-md hover:border-primary/20">
                 <CardContent className="flex items-center justify-between p-4">
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-2">

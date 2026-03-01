@@ -17,15 +17,22 @@ export async function Header() {
     : "?";
 
   return (
-    <header className="flex h-14 items-center justify-between border-b px-6">
+    <header className="relative flex h-14 items-center justify-between px-6">
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-primary/20 via-primary/10 to-transparent" />
       <MobileNav />
       <div className="hidden md:block" />
       <div className="flex items-center gap-3">
         <ThemeToggle />
-        <span className="text-sm text-muted-foreground">{user?.name}</span>
-        <Avatar className="h-8 w-8">
-          {user?.image && <AvatarImage src={user.image} alt={user.name || ""} />}
-          <AvatarFallback className="text-xs">{initials}</AvatarFallback>
+        <span className="text-sm font-medium text-muted-foreground">
+          {user?.name}
+        </span>
+        <Avatar className="h-8 w-8 ring-2 ring-transparent transition-all duration-200 hover:ring-primary/20">
+          {user?.image && (
+            <AvatarImage src={user.image} alt={user.name || ""} />
+          )}
+          <AvatarFallback className="text-xs bg-primary/10 text-primary font-semibold">
+            {initials}
+          </AvatarFallback>
         </Avatar>
       </div>
     </header>

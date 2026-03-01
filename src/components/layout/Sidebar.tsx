@@ -14,7 +14,6 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -28,46 +27,56 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <>
-      <div className="flex h-14 items-center px-6 font-semibold">
-        <Link href="/dashboard" className="text-lg" onClick={onNavigate}>
+      <div className="flex h-14 items-center px-6">
+        <Link
+          href="/dashboard"
+          className="font-[var(--font-display)] text-xl tracking-tight"
+          onClick={onNavigate}
+          style={{ fontFamily: "var(--font-display)" }}
+        >
           Bewerbungen
         </Link>
       </div>
-      <Separator />
-      <nav className="flex-1 space-y-1 p-3">
+      <div className="mx-4 border-t border-dashed border-border/50" />
+      <nav className="flex-1 space-y-0.5 p-3">
         {navItems.map((item) => {
           const isActive =
             pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <Link key={item.href} href={item.href} onClick={onNavigate}>
-              <Button
-                variant={isActive ? "secondary" : "ghost"}
-                className="w-full justify-start gap-3"
+              <div
+                className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 ${
+                  isActive
+                    ? "text-primary bg-primary/5"
+                    : "text-muted-foreground hover:text-foreground hover:translate-x-0.5"
+                }`}
               >
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary" />
+                )}
                 <item.icon className="h-4 w-4" />
                 {item.label}
-              </Button>
+              </div>
             </Link>
           );
         })}
       </nav>
-      <Separator />
-      <div className="p-3 space-y-1">
+      <div className="mx-4 border-t border-dashed border-border/50" />
+      <div className="p-3 space-y-0.5 bg-muted/30 rounded-b-xl">
         <Link href="/settings" onClick={onNavigate}>
-          <Button variant="ghost" className="w-full justify-start gap-3">
+          <div className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-all duration-150 hover:text-foreground hover:translate-x-0.5">
             <Settings className="h-4 w-4" />
             Einstellungen
-          </Button>
+          </div>
         </Link>
         <form action="/api/auth/signout" method="POST">
-          <Button
-            variant="ghost"
-            className="w-full justify-start gap-3 text-muted-foreground"
+          <button
             type="submit"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground/70 transition-all duration-150 hover:text-foreground hover:translate-x-0.5"
           >
             <LogOut className="h-4 w-4" />
             Abmelden
-          </Button>
+          </button>
         </form>
       </div>
     </>
@@ -76,7 +85,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="hidden md:flex h-screen w-64 flex-col border-r bg-card">
+    <aside className="hidden md:flex h-screen w-64 flex-col border-r border-border/60 bg-card">
       <SidebarContent />
     </aside>
   );

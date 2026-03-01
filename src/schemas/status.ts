@@ -27,15 +27,27 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
 };
 
 export const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  beworben: "bg-blue-100 text-blue-800",
-  bestaetigung: "bg-sky-100 text-sky-800",
-  interview: "bg-amber-100 text-amber-800",
-  zweitgespraech: "bg-orange-100 text-orange-800",
-  aufgabe: "bg-purple-100 text-purple-800",
-  verhandlung: "bg-indigo-100 text-indigo-800",
-  zusage: "bg-green-100 text-green-800",
-  absage: "bg-red-100 text-red-800",
-  zurueckgezogen: "bg-gray-100 text-gray-800",
+  beworben: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300",
+  bestaetigung: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-300",
+  interview: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
+  zweitgespraech: "bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300",
+  aufgabe: "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300",
+  verhandlung: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300",
+  zusage: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
+  absage: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300",
+  zurueckgezogen: "bg-stone-100 text-stone-600 dark:bg-stone-800/40 dark:text-stone-400",
+};
+
+export const STATUS_DOT_COLORS: Record<ApplicationStatus, string> = {
+  beworben: "bg-sky-500",
+  bestaetigung: "bg-cyan-500",
+  interview: "bg-amber-500",
+  zweitgespraech: "bg-orange-500",
+  aufgabe: "bg-violet-500",
+  verhandlung: "bg-indigo-500",
+  zusage: "bg-emerald-500",
+  absage: "bg-rose-500",
+  zurueckgezogen: "bg-stone-400",
 };
 
 export const TERMINAL_STATUSES: ApplicationStatus[] = [
