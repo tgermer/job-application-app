@@ -15,6 +15,7 @@ export function CoverLetterEditor({
   onChange,
 }: CoverLetterEditorProps) {
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [StarterKit],
     content: content || "<p></p>",
     onUpdate: ({ editor }) => {
