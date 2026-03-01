@@ -13,11 +13,7 @@ import {
 } from "@/components/ui/card";
 import { ApplicationFilter } from "@/components/dashboard/ApplicationFilter";
 import { PlusCircle, TrendingUp, Clock, CheckCircle, XCircle } from "lucide-react";
-import {
-  STATUS_LABELS,
-  STATUS_COLORS,
-  type ApplicationStatus,
-} from "@/schemas/status";
+import { StatusBadge } from "@/components/apply/StatusBadge";
 
 export default async function DashboardPage({
   searchParams,
@@ -245,18 +241,7 @@ export default async function DashboardPage({
                     <span className="text-sm text-muted-foreground">
                       {new Date(app.date).toLocaleDateString("de-DE")}
                     </span>
-                    <Badge
-                      className={
-                        STATUS_COLORS[
-                          app.currentStatus as ApplicationStatus
-                        ] || ""
-                      }
-                      variant="secondary"
-                    >
-                      {STATUS_LABELS[
-                        app.currentStatus as ApplicationStatus
-                      ] || app.currentStatus}
-                    </Badge>
+                    <StatusBadge status={app.currentStatus} />
                   </div>
                 </CardContent>
               </Card>
