@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CvPrintView } from "@/components/cv/CvPrintView";
+import { CoverPage } from "@/components/cv/CoverPage";
 import { CoverLetterPrint } from "@/components/apply/CoverLetterPrint";
+import { PrintLayout } from "@/components/layout/PrintLayout";
 import { ArrowLeft, Printer } from "lucide-react";
 import type { JsonResume } from "@/schemas/cv";
 import "@/styles/print.css";
@@ -47,10 +49,19 @@ export default async function ApplicationPreviewPage({
         </span>
       </div>
 
-      <div className="space-y-8">
+      <PrintLayout>
+        {/* Deckblatt */}
+        <div className="mx-auto shadow-lg print:shadow-none">
+          <CoverPage
+            data={cvData}
+            position={application.position || undefined}
+            company={application.company}
+          />
+        </div>
+
         {/* Anschreiben */}
         {application.coverLetter && (
-          <div className="mx-auto shadow-lg print:shadow-none">
+          <div className="mx-auto shadow-lg print:shadow-none page-break">
             <CoverLetterPrint
               senderName={basics?.name || ""}
               senderAddress={
@@ -75,7 +86,7 @@ export default async function ApplicationPreviewPage({
         <div className="mx-auto shadow-lg print:shadow-none page-break">
           <CvPrintView data={cvData} />
         </div>
-      </div>
+      </PrintLayout>
     </div>
   );
 }
