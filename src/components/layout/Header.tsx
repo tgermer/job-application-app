@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileNav } from "./Sidebar";
 
 export async function Header() {
@@ -20,6 +21,7 @@ export async function Header() {
       <MobileNav />
       <div className="hidden md:block" />
       <div className="flex items-center gap-3">
+        <ThemeToggle />
         <span className="text-sm text-muted-foreground">{user?.name}</span>
         <Avatar className="h-8 w-8">
           {user?.image && <AvatarImage src={user.image} alt={user.name || ""} />}

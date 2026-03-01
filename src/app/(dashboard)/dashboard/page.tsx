@@ -22,7 +22,7 @@ import {
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string }>;
+  searchParams: Promise<{ q?: string; status?: string; sort?: string }>;
 }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
@@ -30,6 +30,7 @@ export default async function DashboardPage({
   const params = await searchParams;
   const searchQuery = params.q || "";
   const statusFilter = params.status || "";
+  const sort = params.sort || "date-desc";
 
   // Alle aktiven Bewerbungen fuer Statistiken
   const allApplications = await prisma.application.findMany({
@@ -41,16 +42,32 @@ export default async function DashboardPage({
   });
 
   // Gefilterte Bewerbungen
-  const applications = allApplications.filter((app) => {
-    if (statusFilter && app.currentStatus !== statusFilter) return false;
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      const matchesCompany = app.company.toLowerCase().includes(q);
-      const matchesPosition = app.position?.toLowerCase().includes(q);
-      if (!matchesCompany && !matchesPosition) return false;
-    }
-    return true;
-  });
+  const applications = allApplications
+    .filter((app) => {
+      if (statusFilter && app.currentStatus !== statusFilter) return false;
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        const matchesCompany = app.company.toLowerCase().includes(q);
+        const matchesPosition = app.position?.toLowerCase().includes(q);
+        if (!matchesCompany && !matchesPosition) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      switch (sort) {
+        case "date-asc":
+          return new Date(a.date).getTime() - new Date(b.date).getTime();
+        case "company-asc":
+          return a.company.localeCompare(b.company, "de");
+        case "company-desc":
+          return b.company.localeCompare(a.company, "de");
+        case "status":
+          return a.currentStatus.localeCompare(b.currentStatus);
+        case "date-desc":
+        default:
+          return new Date(b.date).getTime() - new Date(a.date).getTime();
+      }
+    });
 
   // Statistiken (immer basierend auf allen Bewerbungen)
   const stats = allApplications.reduce(

@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, X } from "lucide-react";
+import { Search, X, ArrowUpDown } from "lucide-react";
 import {
   STATUS_LABELS,
   type ApplicationStatus,
@@ -21,11 +21,20 @@ const ALL_STATUSES: ApplicationStatus[] = [
   "zurueckgezogen",
 ];
 
+const SORT_OPTIONS = [
+  { value: "date-desc", label: "Neueste zuerst" },
+  { value: "date-asc", label: "Aelteste zuerst" },
+  { value: "company-asc", label: "Firma A-Z" },
+  { value: "company-desc", label: "Firma Z-A" },
+  { value: "status", label: "Status" },
+];
+
 export function ApplicationFilter() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const search = searchParams.get("q") || "";
   const statusFilter = searchParams.get("status") || "";
+  const sort = searchParams.get("sort") || "date-desc";
 
   function updateParams(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -41,7 +50,7 @@ export function ApplicationFilter() {
     router.push("/dashboard");
   }
 
-  const hasFilters = search || statusFilter;
+  const hasFilters = search || statusFilter || sort !== "date-desc";
 
   return (
     <div className="space-y-3">
@@ -53,13 +62,23 @@ export function ApplicationFilter() {
             className="pl-9"
             defaultValue={search}
             onChange={(e) => {
-              // Debounced search
               const value = e.target.value;
               const timeout = setTimeout(() => updateParams("q", value), 300);
               return () => clearTimeout(timeout);
             }}
           />
         </div>
+        <select
+          value={sort}
+          onChange={(e) => updateParams("sort", e.target.value)}
+          className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+        >
+          {SORT_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
         {hasFilters && (
           <Button variant="ghost" size="icon" onClick={clearFilters}>
             <X className="h-4 w-4" />
