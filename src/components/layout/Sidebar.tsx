@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
   FileText,
@@ -69,15 +70,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             Einstellungen
           </div>
         </Link>
-        <form action="/api/auth/signout" method="POST">
-          <button
-            type="submit"
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground/70 transition-all duration-150 hover:text-foreground hover:translate-x-0.5"
-          >
-            <LogOut className="h-4 w-4" />
-            Abmelden
-          </button>
-        </form>
+        <button
+          type="button"
+          onClick={() => signOut({ callbackUrl: "/" })}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground/70 transition-all duration-150 hover:text-foreground hover:translate-x-0.5"
+        >
+          <LogOut className="h-4 w-4" />
+          Abmelden
+        </button>
       </div>
     </>
   );
